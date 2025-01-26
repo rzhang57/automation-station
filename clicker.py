@@ -4,6 +4,9 @@ import time
 import threading
 import pygetwindow as gw
 from datetime import datetime
+from pynput.mouse import Controller
+
+mouse = Controller()
 
 active = False
 target_window = "Fortnite  "
@@ -24,10 +27,10 @@ def auto_click():
             active_window = gw.getActiveWindow()
             if not active or active_window is None or target_window != active_window.title:
                 continue
-            pyautogui.click()
+            # pyautogui.click()
             log_with_time("Click")
 
-            delay = random.uniform(120, 260)
+            delay = random.uniform(1, 2)
             time.sleep(delay)
 
 def auto_move():
@@ -48,13 +51,14 @@ def auto_move():
             # move_time = random.randint(1, 2)
             mouse_move_time = random.uniform(0.5, 2.0)
 
-            target_x = random.randint(window_left, window_left + window_width)
-            target_y = random.randint(window_top, window_top + window_height)
+            # target_x = random.randint(window_left, window_left + window_width)
+            # target_y = random.randint(window_top, window_top + window_height)
 
-            pyautogui.moveTo(target_x, target_y, duration=mouse_move_time)
-            log_with_time(f"Mouse moved to ({target_x}, {target_y})")
+            move_x = random.randint(-window_width // 2, window_width // 2)
+            move_y = random.randint(-window_height // 2, window_height // 2)
 
-            
+            pyautogui.moveRel(move_x, move_y, duration=mouse_move_time)
+            log_with_time(f"Mouse moved to ({move_x}, {move_y})")
 
             if movement == 1:
                 pyautogui.keyDown("w")
@@ -107,7 +111,7 @@ def auto_move():
                 log_with_time("sa")
 
             # list, jump table
-            delay = random.uniform(30, 150)
+            delay = random.uniform(1, 2)
             time.sleep(delay)
 
 def check_input():
